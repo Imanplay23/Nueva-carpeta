@@ -1,12 +1,190 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta Secreta 💌</title>
+
+  <style>
+    /* =========================
+       ESTILOS GENERALES
+    ========================== */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #fdeff4, #f9c5d1);
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      height: 100%;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* =========================
+       PANTALLA CONTRASEÑA
+    ========================== */
+    .lock-box {
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      width: 300px;
+    }
+
+    .lock-box h2 {
+      margin-top: 0;
+      color: #c2185b;
+    }
+
+    .display {
+      font-size: 28px;
+      letter-spacing: 10px;
+      margin: 20px 0;
+      color: #555;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 70px);
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .key {
+      background: #f06292;
+      border: none;
+      border-radius: 15px;
+      font-size: 20px;
+      padding: 16px;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .key:hover {
+      background: #ad1457;
+      transform: scale(1.05);
+    }
+
+    /* =========================
+       CARTA
+    ========================== */
+    .letter {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 25px;
+      max-width: 520px;
+      margin: 20px;
+      font-family: 'Comic Sans MS', cursive;
+      line-height: 1.7;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      animation: fadeIn 0.8s ease;
+    }
+
+    .letter h3 {
+      margin-top: 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+  </style>
 </head>
+
 <body>
-    <h1>hola</h1>
-    <p>hola</p>
+
+<!-- =========================
+     PANTALLA CONTRASEÑA
+========================== -->
+<div id="lockScreen" class="screen active">
+  <div class="lock-box">
+    <h2>🔒 ingresa la clave a mi corazon🔒 </h2>
+    <div id="display" class="display">••••</div>
+
+    <div class="keypad">
+      <button class="key" onclick="pressKey('1')">1</button>
+      <button class="key" onclick="pressKey('2')">2</button>
+      <button class="key" onclick="pressKey('3')">3</button>
+      <button class="key" onclick="pressKey('4')">4</button>
+      <button class="key" onclick="pressKey('5')">5</button>
+      <button class="key" onclick="pressKey('6')">6</button>
+      <button class="key" onclick="pressKey('7')">7</button>
+      <button class="key" onclick="pressKey('8')">8</button>
+      <button class="key" onclick="pressKey('9')">9</button>
+      <div></div>
+      <button class="key" onclick="pressKey('0')">0</button>
+      <div></div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================
+     CARTA
+========================== -->
+<div id="letterScreen" class="screen">
+  <div class="letter">
+    <h3> ♥ porque nunca habra nadie que te iguale ♥ . </h3>
+    <h4>💌 Mi Querido Ashlie </h4>
+
+    <p>
+      Desde que llegaste a mi vida, todo se volvió más bonito.
+      se que no hemos visto pocas veces pero eres una de las mujeres mas hermosas
+      y unicas que eh conocido my querida y amada alcequiez.
+      
+    </p>
+
+    <p>
+      Gracias por existir y conocer es una de las cosas por la cual agradezco estar vivo este momento. 
+      porque una mujer con tu belleza,creatividad y esencia merece ser adorada por la eternidad.
+    </p>
+
+    <p>
+      Te quiero más de lo que las palabras pueden explicar. ♡
+    </p>
+  </div>
+</div>
+
+<script>
+  /* =========================
+     CONFIGURACIÓN
+  ========================== */
+  const PASSWORD = '0308'; // 3 de agosto
+
+  let input = '';
+
+  function pressKey(value) {
+    if (input.length < 4) {
+      input += value;
+    }
+
+    document.getElementById('display').textContent =
+      input.padEnd(4, '•');
+
+    if (input.length === 4) {
+      if (input === PASSWORD) {
+        document.getElementById('lockScreen').classList.remove('active');
+        document.getElementById('letterScreen').classList.add('active');
+      } else {
+        alert('Contraseña incorrecta 💔');
+        input = '';
+        document.getElementById('display').textContent = '••••';
+      }
+    }
+  }
+</script>
+
 </body>
 </html>
